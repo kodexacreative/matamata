@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { background: #7C8657; color: #2B221E; font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: #B85A38; text-decoration: none; }
+  a:hover { color: #9C4A2C; }
+  img { display: block; }
+  @media (max-width: 680px) {
+    #menu-grid { column-count: 1 !important; }
+  }
+</style>
+</helmet>
+
+<div style="width:100%;">
+
+<!-- TOP BAR -->
+<header style="position:sticky; top:0; z-index:20; background:#F2EBDA; box-shadow:0 2px 14px rgba(40,46,18,0.16);">
+  <div style="max-width:1240px; margin:0 auto; padding:14px 5vw; display:flex; align-items:center; justify-content:space-between;">
+    <a href="index.html" style="display:flex; align-items:center; gap:12px;">
+      <img src="assets/logo.png" alt="MataMata logo" style="width:40px; height:40px; border-radius:50%; background:#F3E9DB;">
+      <img src="assets/wordmark-final.png" alt="matamata" style="height:28px; width:auto;">
+    </a>
+    <a href="index.html" style="font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:#6a5d51;">← Nazad na sajt</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section style="position:relative; height:clamp(300px,40vw,500px);">
+  <div style="position:absolute; inset:0; display:flex;">
+    <img src="assets/food-1.jpg" alt="Doručak" style="flex:1; min-width:0; height:100%; object-fit:cover;">
+    <img src="assets/menu-hero.jpg" alt="Pinsa" style="flex:1; min-width:0; height:100%; object-fit:cover; object-position:50% 55%;">
+    <img src="assets/food-2.jpg" alt="Tanjir" style="flex:1; min-width:0; height:100%; object-fit:cover; object-position:50% 50%;">
+  </div>
+  <div style="position:absolute; inset:0; background:linear-gradient(to bottom, rgba(40,48,20,0.34), rgba(40,48,20,0.62));"></div>
+  <div style="position:relative; max-width:1240px; margin:0 auto; height:100%; padding:0 5vw; display:flex; flex-direction:column; justify-content:center;">
+    <div style="font-size:12px; letter-spacing:0.32em; text-transform:uppercase; color:#E7C79A; margin-bottom:12px;">Karta jela</div>
+    <h1 style="font-family:'Cormorant Garamond', serif; font-weight:500; font-style:italic; color:#F5ECDE; font-size:clamp(52px,8vw,100px); line-height:0.9; margin:0;">Meni</h1>
+  </div>
+</section>
+
+<!-- CATEGORY NAV -->
+<nav style="position:sticky; top:69px; z-index:15; background:#6B764A; box-shadow:0 8px 24px rgba(40,46,18,0.22);">
+  <div style="max-width:1240px; margin:0 auto; padding:12px 5vw; display:flex; align-items:center; gap:9px; overflow-x:auto;">
+    <sc-for list="{{ nav }}" as="cat" hint-placeholder-count="7">
+      <a href="#{{ cat.id }}" data-cat="{{ cat.id }}" onClick="{{ onNavClick }}" style="{{ cat.style }}">{{ cat.label }}</a>
+    </sc-for>
+  </div>
+</nav>
+
+<!-- INTRO NOTE -->
+<div style="max-width:1240px; margin:0 auto; padding:clamp(40px,5vw,64px) 5vw 0;">
+  <p style="font-family:'Cormorant Garamond', serif; font-style:italic; font-size:clamp(20px,2.2vw,27px); line-height:1.4; color:#EDE9CF; margin:0; max-width:44ch;">Doručak dok se ulica budi, pasta u podne, čaša vina i dezert predveče. Sve na jednom mestu, ceo dan.</p>
+  
+</div>
+
+<!-- MENU GRID -->
+<div id="menu-grid" style="column-count:2; column-gap:clamp(28px,3vw,48px); max-width:1180px; margin:0 auto; padding:clamp(32px,4vw,52px) 5vw clamp(70px,8vw,110px);">
+
+  <sc-for list="{{ sections }}" as="section" hint-placeholder-count="9">
+    <section id="{{ section.id }}" style="break-inside:avoid; scroll-margin-top:150px; background:#EDE7D3; border:1px solid #DBD3B8; border-radius:10px; box-shadow:0 8px 26px rgba(24,28,10,0.14); padding:clamp(22px,2.4vw,30px) clamp(20px,2.2vw,28px); margin-bottom:clamp(20px,2vw,26px);">
+      <header style="margin-bottom:16px;">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <span style="font-family:'Inter', sans-serif; font-weight:600; font-size:11px; letter-spacing:0.16em; color:#9C9176;">{{ section.num }}</span>
+          <div style="flex:1; height:1px; background:#DCD4BA;"></div>
+        </div>
+        <h2 style="font-family:'Cormorant Garamond', serif; font-style:italic; font-weight:500; font-size:clamp(26px,2.8vw,33px); color:#B85A38; margin:8px 0 0; line-height:1.12;">{{ section.title }}</h2>
+        <sc-if value="{{ section.note }}" hint-placeholder-val="{{ true }}">
+          <div style="font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; color:#9C9176; margin-top:6px;">{{ section.note }}</div>
+        </sc-if>
+      </header>
+      <div>
+        <sc-for list="{{ section.items }}" as="item" hint-placeholder-count="4">
+          <div style="display:flex; justify-content:space-between; gap:20px; align-items:baseline; padding:11px 0; border-top:1px solid #DFD7BD;">
+            <div style="flex:1;">
+              <div style="font-family:'Cormorant Garamond', serif; font-weight:600; font-size:20px; color:#2B221E; line-height:1.2;">{{ item.name }}</div>
+              <sc-if value="{{ item.desc }}" hint-placeholder-val="{{ true }}">
+                <div style="font-size:12.5px; line-height:1.5; color:#8a7c6d; margin-top:3px; max-width:42ch;">{{ item.desc }}</div>
+              </sc-if>
+            </div>
+            <div style="font-family:'Inter', sans-serif; font-weight:600; font-size:14.5px; color:#B85A38; white-space:nowrap; letter-spacing:0.01em;">{{ item.price }} <span style="font-weight:400; font-size:11px; color:#9C9176;">din</span></div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+  </sc-for>
+
+</div>
+
+<footer style="background:#2B1815; padding:clamp(36px,4vw,52px) 5vw;">
+  <div style="max-width:1240px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+    <a href="index.html" style="display:flex; align-items:center; gap:12px;">
+      <img src="assets/logo.png" alt="MataMata logo" style="width:38px; height:38px; border-radius:50%; background:#F3E9DB;">
+      <img src="assets/wordmark-cream.png" alt="matamata" style="height:26px; width:auto;">
+    </a>
+    <div style="font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:#9a8776;">Vojvode Stepe 35 · Beograd</div>
+  </div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;$preview&quot;: { &quot;width&quot;: 1240 }
+}">
+class Component extends DCLogic {
+  state = { active: 'dorucak' };
+
+  componentDidMount() {
+    this._nav = [
+      { id: 'dorucak', label: 'Doručak' },
+      { id: 'predjela', label: 'Predjela' },
+      { id: 'obrok-salate', label: 'Salate' },
+      { id: 'potazi', label: 'Potaži' },
+      { id: 'paste', label: 'Paste & pinse' },
+      { id: 'jela', label: 'Jela od mesa i ribe' },
+      { id: 'dezerti', label: 'Dezerti' },
+    ];
+    this._onScroll = () => {
+      const grid = document.getElementById('menu-grid');
+      if (!grid) return;
+      const line = 220;
+      const r = grid.getBoundingClientRect();
+      const span = r.height - (window.innerHeight - line);
+      let progress = span > 0 ? (line - r.top) / span : 0;
+      progress = Math.max(0, Math.min(0.999, progress));
+      const idx = Math.floor(progress * this._nav.length);
+      const cur = this._nav[idx].id;
+      if (cur !== this.state.active) this.setState({ active: cur });
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    this._onScroll();
+  }
+  componentWillUnmount() {
+    if (this._onScroll) window.removeEventListener('scroll', this._onScroll);
+  }
+
+  navChipStyle(isActive, i) {
+    return {
+      flex: '0 0 auto',
+      fontFamily: "'Inter', sans-serif",
+      fontSize: '11.5px',
+      letterSpacing: '0.09em',
+      textTransform: 'uppercase',
+      whiteSpace: 'nowrap',
+      padding: '9px 18px',
+      borderRadius: '8px',
+      transition: 'all 0.2s ease',
+      border: isActive ? '1px solid transparent' : '1px solid rgba(247,236,222,0.35)',
+      background: isActive ? '#F3E9D6' : 'transparent',
+      color: isActive ? '#B85A38' : '#F7EFE1',
+      fontWeight: isActive ? 600 : 500,
+    };
+  }
+
+  renderVals() {
+    const sections = [
+        { id: 'dorucak', title: 'Doručak', note: 'Služi se do 13h', items: [
+          { name: 'Matamata doručak', desc: '4 jaja, kobasica, feta, čeri', price: '750' },
+          { name: 'Italijanski omlet', desc: '3 jaja, coto šunka, mocarela, šampinjoni', price: '690' },
+          { name: 'Jaja na oko sa hrskavom pršutom', desc: '3 jaja na oko, hrskava pršuta, mini caprese salata', price: '640' },
+          { name: 'Kremasta kajgana', desc: 'Rost hleb, krispi pančeta, gvakamole tost i kajgana', price: '720' },
+          { name: 'Tramezzino prženice', desc: 'Rolovane prženice od tramezzino hleba, cezar dresing, coto šunka i mocarela na kremi sa borovnicama', price: '680' },
+          { name: 'Francuski doručak', desc: 'Slana: kroasan, coto šunka, mocarela · slatka: kroasan, puter, džem', price: '680' },
+          { name: 'Ovsena kaša', desc: 'Ovsena kaša sa svežim voćem i pistaćima', price: '650' },
+        ]},
+        { id: 'predjela', title: 'Predjela', note: '', items: [
+          { name: 'Mata starter', desc: 'Selekcija sireva i suhomesnatih proizvoda', price: '1450' },
+          { name: 'Mata Mata burata', desc: 'Burata 150g, kockice cvekle, rukola, čeri, sicilijanski kapar, hrskav hleb', price: '1180' },
+          { name: 'Bresaola Primo', desc: 'Bresaola, salata, hrskav hleb', price: '1350' },
+          { name: 'Caprese salata', desc: 'Baby mocarela, čeri paradajz, rukola, krutoni, domaći pesto', price: '1050' },
+        ]},
+        { id: 'obrok-salate', title: 'Obrok salate', note: '', items: [
+          { name: 'Salata sa piletinom', desc: 'Pileći file, miks salata, krutoni, čeri, parmezan, dresing na bazi majoneza', price: '890' },
+          { name: 'Salata sa biftekom', desc: 'Juneći file, miks salata, krutoni, čeri, špargla, crvena paprika, kupina, citrusni dresing', price: '1290' },
+          { name: 'Salata sa lososom', desc: 'File lososa, miks salata, krutoni, čeri, brokoli, rotkvice, citrusni dresing', price: '1290' },
+        ]},
+        { id: 'mini-salate', title: 'Mini salate', note: '', items: [
+          { name: 'Miks zelenih', desc: 'Miks salata, maslinovo ulje, aceto balsamico', price: '440' },
+          { name: 'Rukola salata', desc: 'Rukola, parmezan, čeri, pistać', price: '590' },
+          { name: 'Mini caprese', desc: 'Baby mocarela, čeri, domaći pesto', price: '590' },
+        ]},
+        { id: 'potazi', title: 'Potaži', note: '', items: [
+          { name: 'Potaž dana', desc: '', price: '490' },
+          { name: 'Teleća čorba', desc: '', price: '520' },
+        ]},
+        { id: 'paste', title: 'Paste · Rižota · Njoke · Pinse', note: '', items: [
+          { name: 'Arabbiata rigatoni', desc: 'Ljutkasta pasta sa sosom od paradajza i paprikom', price: '950' },
+          { name: 'Carbonara tagliatelle', desc: 'Tagliatelle u klasičnom karbonara sosu', price: '1040' },
+          { name: 'Piletina rigatoni', desc: 'Piletina, tikvice, marinirani šampinjoni', price: '1150' },
+          { name: 'Ćuretina rigatoni', desc: 'Ćuretina, paprika, paradajz sos', price: '1200' },
+          { name: 'Losos tagliatelle', desc: 'Losos pasta u sosu od paradajza sa sicilijanskim kaparom i kalamata maslinama', price: '1380' },
+          { name: 'Rižoto sa piletinom', desc: 'Piletina, čeri, lešnik', price: '1050' },
+          { name: 'Rižoto sa biftekom', desc: 'Šumske pečurke, tartufata i juneći file', price: '1380' },
+          { name: 'Rižoto gambori', desc: 'Špargle, gambori i čeri', price: '1250' },
+          { name: 'Njoke sa tartufima', desc: 'Njoke, piletina, tartufi, čeri, lešnik', price: '1100' },
+          { name: 'Pinsa capriciosa', desc: 'Pelat, mocarela, šunka, šampinjoni', price: '1490' },
+          { name: 'Pinsa pepperoni', desc: 'Pelat, mocarela, kulen', price: '1490' },
+          { name: 'Pinsa pistacchio', desc: 'Krem od pistača, mocarela, šunka, pistači', price: '1590' },
+        ]},
+        { id: 'jela', title: 'Jela od mesa i ribe', note: '', items: [
+          { name: 'Sočno pile', desc: 'Piletina u sopstvenom soku, mladi krompir, brokoli', price: '1190' },
+          { name: 'Ćuretina sa mlincima', desc: 'Kremasti i sočni mlinci sa ćuretinom i gorgonzolom', price: '1350' },
+          { name: 'Biftek sa šparglom', desc: 'Juneći file sa mladim krompirom i šparglom', price: '2550' },
+          { name: 'Losos stek', desc: 'File lososa sa šargarepom i brokolijem', price: '2300' },
+          { name: 'Komanda burger', desc: 'Double beef burger u brioš zemički, miks salata, topljena mocarela, gorgonzola, paradajz, pomfrit, pikantni majonez', price: '1450' },
+        ]},
+        { id: 'dezerti', title: 'Dezerti', note: '', items: [
+          { name: 'Cheese cake', desc: 'Sa šumskim voćem, kajsijom i lešnikom', price: '590' },
+          { name: 'Tiramisu', desc: 'Klasičan italijanski kolač sa kafom', price: '590' },
+        ]},
+    ];
+    const nav = (this._nav || [
+      { id: 'dorucak', label: 'Doručak' },
+      { id: 'predjela', label: 'Predjela' },
+      { id: 'obrok-salate', label: 'Salate' },
+      { id: 'potazi', label: 'Potaži' },
+      { id: 'paste', label: 'Paste & pinse' },
+      { id: 'jela', label: 'Jela od mesa i ribe' },
+      { id: 'dezerti', label: 'Dezerti' },
+    ]).map((c, i) => ({ ...c, style: this.navChipStyle(c.id === this.state.active, i) }));
+
+    return {
+      sections: sections.map((s, i) => ({ ...s, num: String(i + 1).padStart(2, '0') })),
+      nav,
+      onNavClick: (e) => {
+        const id = e.currentTarget.getAttribute('data-cat');
+        this.setState({ active: id });
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>
